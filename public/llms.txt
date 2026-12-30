@@ -1,0 +1,16 @@
+# SLER — Sistema de Lectura Recíproca Silábica
+
+> Especificación abierta y API REST para convertir texto lineal en español al formato de lectura en bustrofedón silábico (SLER).
+
+## Definición del Modelo SLER
+El formato SLER elimina los saltos de retorno ocular manteniendo la mirada en el mismo margen al cambiar de renglón:
+1. **Líneas impares (1, 3, 5...)**: Lectura estándar de izquierda a derecha.
+2. **Líneas pares (2, 4, 6...)**: Orden de palabras invertido (derecha a izquierda) alineado al margen derecho, conservando la orientación normal de las letras dentro de cada palabra.
+3. **División silábica estricta**: Cuando una palabra excede el ancho de línea, se divide únicamente en fronteras silábicas fonéticas en español usando guion (`-`), nunca cortando letras aisladas.
+4. **Puntuación direccional**: En las líneas pares, los signos de puntuación preceden a la palabra en el sentido del recorrido visual y los signos de apertura/cierre (`¡!`, `¿?`) se invierten.
+
+## Uso de la API
+- **Conversión de texto**: `POST /api/convertir`
+  - Cuerpo JSON: `{"texto": "Texto a convertir", "ancho_linea": 58}`
+  - Respuesta JSON: Devuelve `resultado_texto` (bloque monoespaciado) y el arreglo `lineas`.
+- **Documentación OpenAPI**: `GET /openapi.json` y `GET /docs`
