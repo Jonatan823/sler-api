@@ -131,6 +131,7 @@ def convertir_a_sler(texto: str, ancho: int = 58) -> list[str]:
     return resultado
 
 @app.post("/api/convertir")
+@app.post("/convertir")
 def endpoint_convertir(datos: SolicitudSLER):
     lineas = convertir_a_sler(datos.texto, datos.ancho_linea)
     return {
